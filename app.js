@@ -51,7 +51,7 @@ function homeHTML(){
 }
 function topHTML(mode){
   var done=items.length,isG=mode==='graph';
-  return '<div class="hero"><p class="eyebrow">Tâm Thần Học · Bản dịch tiếng Việt</p><h1>Sổ tay Chẩn đoán và Thống kê Rối loạn Tâm thần</h1>'+
+  return '<div class="hero"><p class="eyebrow">DSM-5-TR · Bản dịch tiếng Việt</p><h1>Sổ tay Chẩn đoán và Thống kê Rối loạn Tâm thần</h1>'+
     '<p class="lead">Bản sửa đổi lần 5 (APA, 2022). Tra cứu theo từ khóa, hoặc xem các mục liên kết với nhau trên <a href="#/graph">sơ đồ</a>.</p>'+
     '<div class="stats"><span><b>'+done+'</b> mục đã dịch</span><span><b>'+S.length+'</b> phần</span></div></div>'+
     '<div class="tools"><div class="seg" role="tablist"><button data-t="cards" class="'+(!isG&&homeTab==='cards'?'on':'')+'">Thẻ</button><a href="#/graph" class="'+(isG?'on':'')+'">Sơ đồ</a><button data-t="toc" class="'+(!isG&&homeTab==='toc'?'on':'')+'">Mục lục</button></div>'+
@@ -142,7 +142,7 @@ function goHit(i){
 }
 
 /* ---------- router ---------- */
-function show(html,title){view.innerHTML=html;if(window.DSMGraph)setTimeout(DSMGraph.render,0);document.title=(title?title+' · ':'')+'Tâm Thần Học tiếng Việt'}
+function show(html,title){view.innerHTML=html;if(window.DSMGraph)setTimeout(DSMGraph.render,0);document.title=(title?title+' · ':'')+'DSM-5-TR tiếng Việt'}
 function route(){
   var h=location.hash.replace(/^#\/?/,''),hl='',qi=h.indexOf('?h=');if(qi>=0){try{hl=decodeURIComponent(h.slice(qi+3))}catch(e){hl=h.slice(qi+3)}h=h.slice(0,qi)}
   var p=h.split('/'),kind=p[0],arg=decodeURIComponent(p.slice(1).join('/')),it;
