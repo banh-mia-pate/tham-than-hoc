@@ -104,3 +104,55 @@ body.noscroll{overflow:hidden}
 .legend{position:absolute;left:10px;bottom:10px;display:flex;gap:10px;flex-wrap:wrap;background:#fffffff0;border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:12px;color:var(--mut);max-width:calc(100% - 20px)}
 .legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
 @media(max-width:560px){.navbtn span{display:none}.navbtn{padding:0 11px}.hero h1{font-size:1.5rem}}
+
+/* ===== Bảng màu & kiểu chữ: giấy – mực – gạch đỏ ===== */
+:root{--bg:#f5f5f5;--fg:#2d3142;--mut:#4f5d75;--soft:#5a6580;--line:#bfc0c0;--card:#fff;--pri:#bf4520;--pri2:rgba(191,69,32,.08);--link:#2e5aa8;--hl:rgba(191,69,32,.18);--shadow:none;
+ --serif:"Instrument Serif","Noto Serif","Source Serif Pro",Georgia,serif;--mono:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,monospace}
+body{background:var(--bg);color:var(--fg)}
+a{color:var(--link)}
+.bar{background:#f5f5f5f2;box-shadow:none;border-bottom:1px solid var(--line)}
+.brand{font-family:var(--serif);font-size:22px;color:var(--fg);letter-spacing:0}
+.icon{color:var(--fg)}.icon:active,.icon:hover{background:var(--pri2)}
+.search input,.pgin{border-radius:6px;border-color:var(--line);background:#fff}
+.search input:focus,.pgin:focus{border-color:var(--fg);box-shadow:none;outline:2px solid var(--pri);outline-offset:1px}
+.navbtn{background:var(--fg);border-radius:6px;font-weight:500}.navbtn:hover{filter:none;background:var(--pri)}
+h1,.hero h1{font-family:var(--serif);font-weight:400;letter-spacing:-.01em;line-height:1.08}
+h1{font-size:clamp(30px,6vw,46px)}.hero h1{font-size:clamp(34px,7vw,58px)}
+h1 .en,.sub{font-family:var(--mono);font-size:12px;letter-spacing:.04em;color:var(--soft);margin-top:8px}
+.note,.eyebrow,.card small,.card .meta,.pgmark,.toc2 small,.legend,.stats span{font-family:var(--mono)}
+.eyebrow{color:var(--soft);font-size:11px;letter-spacing:.14em}
+.note{font-size:12px;color:var(--soft)}.note a{color:var(--pri)}
+.lead{color:var(--mut);font-size:17px;max-width:64ch}.lead a{color:var(--pri)}
+h2.blk{font-family:var(--serif);font-weight:400;font-size:1.7rem;color:var(--fg);border-bottom:1px solid var(--line);padding-bottom:6px}
+h3.blk{font-family:var(--serif);font-weight:400;font-size:1.3rem}
+.card,.crit,.toc2,.tw,.gpanel{background:#fff;border:1px solid var(--line);border-radius:8px;box-shadow:none}
+.crit{border-left:3px solid var(--pri)}
+.card{transition:border-color .12s}.card:hover{border-color:var(--fg);transform:none}
+.card b{font-family:var(--serif);font-weight:400;font-size:21px;line-height:1.2}
+.card:hover b{color:var(--pri)}
+.card small{color:var(--soft);font-size:11px}.card .meta{color:var(--pri);font-size:11px;font-weight:600}
+.stats span{border-radius:4px;background:#fff;border-color:var(--line);font-size:12px}
+.seg{background:none;padding:0;gap:6px}
+.seg button,.seg a{border:1px solid var(--line);background:#fff;border-radius:6px;color:var(--mut);font-weight:500;font-size:13px}
+.seg .on{background:var(--fg);border-color:var(--fg);color:var(--bg);box-shadow:none}
+.chips button{border-color:var(--line);color:var(--mut);font-weight:500}.chips button:hover,.seg button:hover,.seg a:hover{border-color:var(--fg)}
+.chips .on{background:var(--fg);border-color:var(--fg);color:var(--bg)}
+.toc a{border-radius:999px;font-family:var(--mono);font-size:12px;background:#fff;border-color:var(--line)}
+.toc a:active,.toc a:hover{background:var(--pri2);border-color:var(--pri);color:var(--pri)}
+.toc{background:linear-gradient(var(--bg) 80%,#0000)}
+.pg{background:var(--pri2);color:var(--pri);font-family:var(--mono)}
+.pgmark{color:var(--soft);border-top:1px dashed var(--line)}
+thead th{background:var(--bg);color:var(--fg);font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+mark{background:var(--hl)}
+#menu{background:#fff;border-right:1px solid var(--line);box-shadow:none}
+#menu h2{font-family:var(--mono);color:var(--soft)}
+#menu summary{font-weight:500}
+#menu a.on{background:var(--pri2);color:var(--pri);box-shadow:inset 3px 0 var(--pri)}
+#menu a small,#menu summary small{font-family:var(--mono);font-size:11px}
+.nav2 a{border-radius:6px;color:var(--link);background:#fff;border-color:var(--line)}.nav2 a:hover{border-color:var(--fg)}
+.toc2 .toc2h{font-family:var(--serif);font-weight:400;font-size:19px;color:var(--fg)}.toc2 a:hover{background:var(--pri2)}
+.gpanel{background:#fff}
+#gCanvas{background:#fff;cursor:grab}
+.gtools button{border-radius:6px;border-color:var(--line);background:#fff;font-weight:600}.gtools button:hover{border-color:var(--fg)}
+.legend{border-radius:6px;background:#fff;font-size:11px}
+:focus-visible{outline:2px solid var(--pri);outline-offset:2px}

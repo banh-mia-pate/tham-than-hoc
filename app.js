@@ -64,7 +64,7 @@ function graphHTML(){
   '<p class="lead">Mỗi nút là một phần hoặc một mục đã dịch; đường nối thể hiện thuộc phần nào hoặc được nhắc đến trong mục khác.</p>'+
   '<div id="gPanel" class="gpanel"><div class="gtools"><button id="gIn" aria-label="Phóng to">+</button><button id="gOut" aria-label="Thu nhỏ">−</button><button id="gShake">Lắc</button><button id="gFit">Vừa khung</button><button id="gFull">⤢ Toàn màn hình</button></div>'+
   '<canvas id="gCanvas" aria-label="Sơ đồ liên kết"></canvas>'+
-  '<div class="legend"><span><i style="background:#115e59"></i>Gốc</span><span><i style="background:#14b8a6"></i>Phần</span><span><i style="background:#0f766e"></i>Mục đã dịch</span><span><i style="background:#cbd5d1"></i>Chưa dịch</span></div></div>'+
+  '<div class="legend"><span><i style="background:#2d3142"></i>Gốc</span><span><i style="background:#5a6580"></i>Phần</span><span><i style="background:#2e5aa8"></i>Mục đã dịch</span><span><i style="background:#bfc0c0"></i>Phần chưa dịch</span></div></div>'+
   '<p class="note">Rê để xem liên kết · kéo nút để kéo · kéo nền để di chuyển · cuộn hoặc chụm để phóng to · chạm nút để mở.</p>';
 }
 
@@ -123,7 +123,7 @@ pgIn.addEventListener('keydown',function(e){
 });
 
 /* ---------- router ---------- */
-function show(html,title,nomini){view.innerHTML=html+(nomini?'':'<section class="mini" id="miniGraph"><h2>Sơ đồ liên kết</h2><canvas aria-label="Sơ đồ liên kết"></canvas><p class="note">Chạm vào một nút để mở mục đó.</p></section>');if(window.DSMGraph)setTimeout(DSMGraph.render,0);document.title=(title?title+' · ':'')+'DSM-5-TR tiếng Việt'}
+function show(html,title){view.innerHTML=html;if(window.DSMGraph)setTimeout(DSMGraph.render,0);document.title=(title?title+' · ':'')+'DSM-5-TR tiếng Việt'}
 function route(){
   var h=location.hash.replace(/^#\/?/,''),p=h.split('/'),kind=p[0],arg=decodeURIComponent(p.slice(1).join('/')),it;
   q.value='';pgIn.value='';results.hidden=true;view.hidden=false;
@@ -138,10 +138,10 @@ function route(){
     if(t)t.scrollIntoView();else scrollTo(0,0);
   }else if(kind==='s'){
     var s=S.filter(function(x){return x.id===arg})[0];
-    if(!s){show(homeHTML(),'',true);markMenu();return}
+    if(!s){show(homeHTML(),'');markMenu();return}
     show(sectionHTML(s),s.title);markMenu(null,s.id);scrollTo(0,0);
-  }else if(kind==='graph'){show(graphHTML(),'Sơ đồ liên kết',true);markMenu();scrollTo(0,0)}
-  else{show(homeHTML(),'',true);markMenu();scrollTo(0,0)}
+  }else if(kind==='graph'){show(graphHTML(),'Sơ đồ liên kết');markMenu();scrollTo(0,0)}
+  else{show(homeHTML(),'');markMenu();scrollTo(0,0)}
 }
 addEventListener('keydown',function(e){if(e.key==='/'&&!/input|textarea/i.test(document.activeElement.tagName)){e.preventDefault();q.focus()}});
 buildMenu();
