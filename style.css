@@ -210,3 +210,6 @@ body.graph-page .gpanel{height:min(72vh,720px);min-height:360px}
 .gtools::-webkit-scrollbar{display:none}
 .gtools button{flex:none;white-space:nowrap}
 @media(max-width:560px){.gtools button{min-width:34px;height:34px;padding:0 9px;font-size:13px}.gtools .tx{display:none}}
+
+/* Thẻ, Sơ đồ, Mục lục: cùng bề rộng container */
+body.wide main,body.graph-page main{max-width:1200px;margin:0 auto;padding:20px 16px 60px}

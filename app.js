@@ -146,7 +146,7 @@ function show(html,title){view.innerHTML=html;if(window.DSMGraph)setTimeout(DSMG
 function route(){
   var h=location.hash.replace(/^#\/?/,''),hl='',qi=h.indexOf('?h=');if(qi>=0){try{hl=decodeURIComponent(h.slice(qi+3))}catch(e){hl=h.slice(qi+3)}h=h.slice(0,qi)}
   var p=h.split('/'),kind=p[0],arg=decodeURIComponent(p.slice(1).join('/')),it;
-  document.body.classList.toggle('graph-page',kind==='graph');
+  document.body.classList.toggle('graph-page',kind==='graph');document.body.classList.toggle('wide',kind==='graph'||!/^(d|s|p|a)$/.test(kind));
   [['hBtn',kind!=='graph'],['gBtn',kind==='graph']].forEach(function(x){var b=$(x[0]);b.classList.toggle('on',x[1]);if(x[1])b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
   q.value='';results.hidden=true;view.hidden=false;
   var anchor=null;
