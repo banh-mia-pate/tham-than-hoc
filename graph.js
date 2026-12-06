@@ -177,4 +177,6 @@ function render(){
   }
 }
 window.DSMGraph={render:render};
+/* app.js chạy trước graph.js: nếu đang ở trang sơ đồ khi tải, vẽ ngay sau khi bố cục sẵn sàng */
+requestAnimationFrame(function(){render()});
 })();
