@@ -1,4 +1,4 @@
-/* Nội dung bản dịch DSM-5-TR. Số trang = trang in trong sách (= trang PDF − 100).
+/* Nội dung bản dịch Tâm Thần Học. Số trang = trang in trong sách (= trang PDF − 100).
    Mỗi mục: {id,t,en,p:[đầu,cuối],b:[khối nội dung]}.
    Khối: ['h',tiêu đề,id?] ['h3',..] ['p',..] ['ul',[..]] ['ol',[..]] ['c',[khối..]] (khung tiêu chuẩn) ['pg',số trang] */
 const DSM={sections:[

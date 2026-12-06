@@ -47,25 +47,28 @@ function homeHTML(){
   var body=homeTab==='cards'
     ? list.map(function(s){return '<a class="card" href="#/s/'+s.id+'"><b>'+esc(s.title)+'</b><small>'+esc(s.en)+'</small><span class="meta">'+pgLabel(s)+' · '+(s.items.length?s.items.length+' mục đã dịch':'chưa dịch')+'</span></a>'}).join('')
     : '<div class="contents">'+list.map(function(s){return '<section class="cgrp"><h2><a href="#/s/'+s.id+'">'+esc(s.title)+'</a></h2><div class="cmono">'+esc(s.en)+' · '+pgLabel(s)+'</div>'+(s.items.length?'<ul>'+s.items.map(function(it){return '<li><a href="#/d/'+it.id+'">'+esc(it.t)+'</a><span class="cpg">'+pgLabel(it)+'</span></li>'}).join('')+'</ul>':'<p class="cna">Chưa dịch</p>')+'</section>'}).join('')+'</div>';
-  return '<div class="hero"><p class="eyebrow">DSM-5-TR · Bản dịch tiếng Việt</p><h1>Sổ tay Chẩn đoán và Thống kê Rối loạn Tâm thần</h1>'+
+  return topHTML('home')+'<div class="grid">'+(body||'<p class="note">Không có mục nào.</p>')+'</div>';
+}
+function topHTML(mode){
+  var done=items.length,isG=mode==='graph';
+  return '<div class="hero"><p class="eyebrow">Tâm Thần Học · Bản dịch tiếng Việt</p><h1>Sổ tay Chẩn đoán và Thống kê Rối loạn Tâm thần</h1>'+
     '<p class="lead">Bản sửa đổi lần 5 (APA, 2022). Tra cứu theo từ khóa, hoặc xem các mục liên kết với nhau trên <a href="#/graph">sơ đồ</a>.</p>'+
     '<div class="stats"><span><b>'+done+'</b> mục đã dịch</span><span><b>'+S.length+'</b> phần</span></div></div>'+
-    '<div class="tools"><div class="seg" role="tablist"><button data-t="cards" class="'+(homeTab==='cards'?'on':'')+'">Thẻ</button><a href="#/graph">Sơ đồ</a><button data-t="toc" class="'+(homeTab==='toc'?'on':'')+'">Mục lục</button></div>'+
-    '<div class="chips"><button data-f="all" class="'+(homeFilter==='all'?'on':'')+'">Tất cả</button><button data-f="done" class="'+(homeFilter==='done'?'on':'')+'">Đã dịch</button></div></div>'+
-    '<div class="grid">'+(body||'<p class="note">Không có mục nào.</p>')+'</div>';
+    '<div class="tools"><div class="seg" role="tablist"><button data-t="cards" class="'+(!isG&&homeTab==='cards'?'on':'')+'">Thẻ</button><a href="#/graph" class="'+(isG?'on':'')+'">Sơ đồ</a><button data-t="toc" class="'+(!isG&&homeTab==='toc'?'on':'')+'">Mục lục</button></div>'+
+    (isG?'':'<div class="chips"><button data-f="all" class="'+(homeFilter==='all'?'on':'')+'">Tất cả</button><button data-f="done" class="'+(homeFilter==='done'?'on':'')+'">Đã dịch</button></div>')+'</div>';
 }
 view.addEventListener('click',function(e){
   var t=e.target.closest('[data-t],[data-f]');if(!t)return;
   if(t.dataset.t)homeTab=t.dataset.t;if(t.dataset.f)homeFilter=t.dataset.f;
+  if(/^#\/graph/.test(location.hash)){location.hash='#/';return}
   view.innerHTML=homeHTML();
 });
 function graphHTML(){
-  return '<p class="note">Sơ đồ liên kết</p><h1>Sơ đồ liên kết</h1>'+
-  '<p class="lead">Mỗi nút là một phần hoặc một mục đã dịch; đường nối thể hiện thuộc phần nào hoặc được nhắc đến trong mục khác.</p>'+
+  return topHTML('graph')+
   '<div id="gPanel" class="gpanel"><div class="gtools"><button id="gIn" aria-label="Phóng to">+</button><button id="gOut" aria-label="Thu nhỏ">−</button><button id="gShake">Lắc</button><button id="gFit">Vừa khung</button><button id="gFull">⤢ Toàn màn hình</button></div>'+
   '<canvas id="gCanvas" aria-label="Sơ đồ liên kết"></canvas>'+
   '<div class="legend"><span><i style="background:#2d3142"></i>Gốc</span><span><i style="background:#5a6580"></i>Phần</span><span><i style="background:#2e5aa8"></i>Mục đã dịch</span><span><i style="background:#bfc0c0"></i>Phần chưa dịch</span></div></div>'+
-  '<p class="note">Rê để xem liên kết · kéo nút để kéo · kéo nền để di chuyển · cuộn hoặc chụm để phóng to · chạm nút để mở.</p>';
+  '<p class="note" style="margin-top:10px">Mỗi nút là một phần hoặc một mục đã dịch; đường nối thể hiện thuộc phần nào hoặc được nhắc đến trong mục khác. Rê để xem liên kết · kéo nút để kéo · kéo nền để di chuyển · cuộn hoặc chụm để phóng to · chạm nút để mở.</p>';
 }
 
 function markMenu(){}
@@ -139,7 +142,7 @@ function goHit(i){
 }
 
 /* ---------- router ---------- */
-function show(html,title){view.innerHTML=html;if(window.DSMGraph)setTimeout(DSMGraph.render,0);document.title=(title?title+' · ':'')+'DSM-5-TR tiếng Việt'}
+function show(html,title){view.innerHTML=html;if(window.DSMGraph)setTimeout(DSMGraph.render,0);document.title=(title?title+' · ':'')+'Tâm Thần Học tiếng Việt'}
 function route(){
   var h=location.hash.replace(/^#\/?/,''),hl='',qi=h.indexOf('?h=');if(qi>=0){try{hl=decodeURIComponent(h.slice(qi+3))}catch(e){hl=h.slice(qi+3)}h=h.slice(0,qi)}
   var p=h.split('/'),kind=p[0],arg=decodeURIComponent(p.slice(1).join('/')),it;

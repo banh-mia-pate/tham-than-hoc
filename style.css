@@ -199,3 +199,8 @@ mark.hit.cur.flash{animation:pulse 1.2s ease-out}
 mark.hit{scroll-margin-top:120px}
 
 .navbtn.ghost.on,.navbtn.ghost.on:hover{background:var(--fg);border-color:var(--fg);color:#fff}
+
+/* Trang sơ đồ giữ phần đầu như trang chủ */
+body.graph-page main{max-width:1200px;margin:0 auto;padding:20px 16px 60px}
+body.graph-page .gpanel{height:min(72vh,720px);min-height:360px}
+.seg a.on{background:var(--fg);border-color:var(--fg);color:var(--bg)}
