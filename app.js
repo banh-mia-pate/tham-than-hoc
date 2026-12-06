@@ -90,15 +90,59 @@ function search(raw){
   var k=fold(t),hits=items.filter(function(it){return it._f.indexOf(k)>=0});
   hits.sort(function(a,b){return (fold(b.t).indexOf(k)>=0)-(fold(a.t).indexOf(k)>=0)});
   results.innerHTML='<h1>Kết quả cho “'+esc(t)+'”</h1><p class="note">'+hits.length+' mục</p>'+hits.slice(0,80).map(function(it){
-    return '<a class="card" href="#/d/'+it.id+'"><b>'+esc(it.t)+'</b><small>'+esc(it.sec.title)+' · '+pgLabel(it)+'</small><small style="display:block">'+snippet(it,k)+'</small></a>'}).join('');
+    return '<a class="card" href="#/d/'+it.id+'?h='+encodeURIComponent(t)+'"><b>'+esc(it.t)+'</b><small>'+esc(it.sec.title)+' · '+pgLabel(it)+'</small><small style="display:block">'+snippet(it,k)+'</small></a>'}).join('');
 }
 var tm;
 q.addEventListener('input',function(){clearTimeout(tm);tm=setTimeout(function(){search(q.value)},150)});
 
+/* ---------- tô sáng & nhảy tới chỗ khớp ---------- */
+function foldMap(s){var f='',m=[];for(var i=0;i<s.length;i++){var c=fold(s[i]);if(c.length!==1)c=s[i].toLowerCase();f+=c;m.push(i)}return {f:f,m:m}}
+var hits=[],hi=0,hbar=null;
+function clearHits(){
+  [].forEach.call(view.querySelectorAll('mark.hit'),function(m){var p=m.parentNode;p.replaceChild(document.createTextNode(m.textContent),m);p.normalize()});
+  hits=[];if(hbar){hbar.remove();hbar=null}
+}
+function flash(el){el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash')}
+function highlight(kw){
+  clearHits();
+  var k=fold(kw.trim());if(!k)return;
+  var w=document.createTreeWalker(view,NodeFilter.SHOW_TEXT,{acceptNode:function(n){
+    return n.parentNode.closest('.nav2,.toc,script,style')||!n.nodeValue.trim()?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT}}),nodes=[],n;
+  while(n=w.nextNode())nodes.push(n);
+  nodes.forEach(function(tn){
+    var s=tn.nodeValue,fm=foldMap(s),from=0,idx,parts=[],last=0;
+    while((idx=fm.f.indexOf(k,from))>=0){parts.push([fm.m[idx],fm.m[idx+k.length-1]+1]);from=idx+k.length}
+    if(!parts.length)return;
+    var frag=document.createDocumentFragment();
+    parts.forEach(function(r){
+      if(r[0]>last)frag.appendChild(document.createTextNode(s.slice(last,r[0])));
+      var mk=document.createElement('mark');mk.className='hit';mk.textContent=s.slice(r[0],r[1]);frag.appendChild(mk);last=r[1]});
+    if(last<s.length)frag.appendChild(document.createTextNode(s.slice(last)));
+    tn.parentNode.replaceChild(frag,tn);
+  });
+  hits=[].slice.call(view.querySelectorAll('mark.hit'));
+  if(!hits.length)return;
+  hbar=document.createElement('div');hbar.className='hbar';
+  hbar.innerHTML='<span class="hc"></span><button data-d="-1" aria-label="Kết quả trước">▲</button><button data-d="1" aria-label="Kết quả sau">▼</button><button data-d="0" aria-label="Bỏ tô sáng">✕</button>';
+  hbar.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var d=+b.dataset.d;if(d===0){clearHits();return}goHit(hi+d)});
+  document.body.appendChild(hbar);
+  goHit(0);
+}
+function goHit(i){
+  if(!hits.length)return;
+  hi=(i+hits.length)%hits.length;
+  hits.forEach(function(m){m.classList.remove('cur')});
+  var m=hits[hi];m.classList.add('cur');
+  m.scrollIntoView({block:'center',behavior:'smooth'});
+  flash(m);
+  hbar.querySelector('.hc').textContent=(hi+1)+' / '+hits.length;
+}
+
 /* ---------- router ---------- */
 function show(html,title){view.innerHTML=html;if(window.DSMGraph)setTimeout(DSMGraph.render,0);document.title=(title?title+' · ':'')+'DSM-5-TR tiếng Việt'}
 function route(){
-  var h=location.hash.replace(/^#\/?/,''),p=h.split('/'),kind=p[0],arg=decodeURIComponent(p.slice(1).join('/')),it;
+  var h=location.hash.replace(/^#\/?/,''),hl='',qi=h.indexOf('?h=');if(qi>=0){try{hl=decodeURIComponent(h.slice(qi+3))}catch(e){hl=h.slice(qi+3)}h=h.slice(0,qi)}
+  var p=h.split('/'),kind=p[0],arg=decodeURIComponent(p.slice(1).join('/')),it;
   document.body.classList.toggle('graph-page',kind==='graph');
   q.value='';results.hidden=true;view.hidden=false;
   var anchor=null;
@@ -109,7 +153,8 @@ function route(){
     if(!it){show('<h1>Không tìm thấy</h1><p><a href="#/">Về trang chủ</a></p>');markMenu();return}
     show(itemHTML(it),it.t);markMenu(it.id,it.sec.id);
     var t=anchor&&document.getElementById(anchor);
-    if(t)t.scrollIntoView();else scrollTo(0,0);
+    if(hl){q.value=hl;highlight(hl)}
+    else if(t){t.scrollIntoView();flash(t)}else scrollTo(0,0);
   }else if(kind==='s'){
     var s=S.filter(function(x){return x.id===arg})[0];
     if(!s){show(homeHTML(),'');markMenu();return}
