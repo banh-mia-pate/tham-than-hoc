@@ -41,11 +41,31 @@ function sectionHTML(s){
   if(!s.items.length)return h+'<p class="note">Mục này chưa được dịch.</p>';
   return h+s.items.map(function(it){return '<a class="card" href="#/d/'+it.id+'"><b>'+esc(it.t)+'</b><small>'+esc(it.en||'')+' · '+pgLabel(it)+'</small></a>'}).join('');
 }
+var homeTab='cards',homeFilter='all';
 function homeHTML(){
-  var done=items.length;
-  return '<h1>DSM-5-TR<span class="en">Sổ tay Chẩn đoán và Thống kê Rối loạn Tâm thần, bản sửa đổi lần 5 (APA, 2022) — bản dịch tiếng Việt</span></h1>'+
-    '<p class="note">Đã dịch '+done+' mục. Mở menu ☰ để chọn phần, tìm theo từ khóa ở ô bên trái hoặc nhập số trang ở ô “Trang”.</p>'+
-    S.map(function(s){return '<a class="card" href="#/s/'+s.id+'"><b>'+esc(s.title)+'</b><small>'+esc(s.en)+' · '+pgLabel(s)+' · '+s.items.length+' mục đã dịch</small></a>'}).join('');
+  var done=items.length,list=S.filter(function(s){return homeFilter==='all'||s.items.length});
+  var body=homeTab==='cards'
+    ? list.map(function(s){return '<a class="card" href="#/s/'+s.id+'"><b>'+esc(s.title)+'</b><small>'+esc(s.en)+'</small><span class="meta">'+pgLabel(s)+' · '+(s.items.length?s.items.length+' mục đã dịch':'chưa dịch')+'</span></a>'}).join('')
+    : list.map(function(s){return '<div class="toc2"><a class="toc2h" href="#/s/'+s.id+'">'+esc(s.title)+'</a>'+(s.items.length?s.items.map(function(it){return '<a href="#/d/'+it.id+'">'+esc(it.t)+' <small>'+pgLabel(it)+'</small></a>'}).join(''):'<span class="note">Chưa dịch</span>')+'</div>'}).join('');
+  return '<div class="hero"><p class="eyebrow">DSM-5-TR · Bản dịch tiếng Việt</p><h1>Sổ tay Chẩn đoán và Thống kê Rối loạn Tâm thần</h1>'+
+    '<p class="lead">Bản sửa đổi lần 5 (APA, 2022). Tra cứu theo từ khóa, số trang, hoặc xem các mục liên kết với nhau trên <a href="#/graph">sơ đồ</a>.</p>'+
+    '<div class="stats"><span><b>'+done+'</b> mục đã dịch</span><span><b>'+S.length+'</b> phần</span></div></div>'+
+    '<div class="tools"><div class="seg" role="tablist"><button data-t="cards" class="'+(homeTab==='cards'?'on':'')+'">Thẻ</button><button data-t="toc" class="'+(homeTab==='toc'?'on':'')+'">Mục lục</button><a href="#/graph">Sơ đồ</a></div>'+
+    '<div class="chips"><button data-f="all" class="'+(homeFilter==='all'?'on':'')+'">Tất cả</button><button data-f="done" class="'+(homeFilter==='done'?'on':'')+'">Đã dịch</button></div></div>'+
+    '<div class="grid">'+(body||'<p class="note">Không có mục nào.</p>')+'</div>';
+}
+view.addEventListener('click',function(e){
+  var t=e.target.closest('[data-t],[data-f]');if(!t)return;
+  if(t.dataset.t)homeTab=t.dataset.t;if(t.dataset.f)homeFilter=t.dataset.f;
+  view.innerHTML=homeHTML();
+});
+function graphHTML(){
+  return '<p class="note">Sơ đồ liên kết</p><h1>Sơ đồ liên kết</h1>'+
+  '<p class="lead">Mỗi nút là một phần hoặc một mục đã dịch; đường nối thể hiện thuộc phần nào hoặc được nhắc đến trong mục khác.</p>'+
+  '<div id="gPanel" class="gpanel"><div class="gtools"><button id="gIn" aria-label="Phóng to">+</button><button id="gOut" aria-label="Thu nhỏ">−</button><button id="gShake">Lắc</button><button id="gFit">Vừa khung</button><button id="gFull">⤢ Toàn màn hình</button></div>'+
+  '<canvas id="gCanvas" aria-label="Sơ đồ liên kết"></canvas>'+
+  '<div class="legend"><span><i style="background:#115e59"></i>Gốc</span><span><i style="background:#14b8a6"></i>Phần</span><span><i style="background:#0f766e"></i>Mục đã dịch</span><span><i style="background:#cbd5d1"></i>Chưa dịch</span></div></div>'+
+  '<p class="note">Rê để xem liên kết · kéo nút để kéo · kéo nền để di chuyển · cuộn hoặc chụm để phóng to · chạm nút để mở.</p>';
 }
 
 /* ---------- menu ---------- */
@@ -103,7 +123,7 @@ pgIn.addEventListener('keydown',function(e){
 });
 
 /* ---------- router ---------- */
-function show(html,title){view.innerHTML=html+'<section class="mini" id="miniGraph"><h2>Sơ đồ liên kết</h2><canvas aria-label="Sơ đồ liên kết"></canvas><p class="note">Chạm vào một nút để mở mục đó.</p></section>';if(window.DSMGraph)setTimeout(DSMGraph.renderMini,0);document.title=(title?title+' · ':'')+'DSM-5-TR tiếng Việt'}
+function show(html,title,nomini){view.innerHTML=html+(nomini?'':'<section class="mini" id="miniGraph"><h2>Sơ đồ liên kết</h2><canvas aria-label="Sơ đồ liên kết"></canvas><p class="note">Chạm vào một nút để mở mục đó.</p></section>');if(window.DSMGraph)setTimeout(DSMGraph.render,0);document.title=(title?title+' · ':'')+'DSM-5-TR tiếng Việt'}
 function route(){
   var h=location.hash.replace(/^#\/?/,''),p=h.split('/'),kind=p[0],arg=decodeURIComponent(p.slice(1).join('/')),it;
   q.value='';pgIn.value='';results.hidden=true;view.hidden=false;
@@ -118,11 +138,14 @@ function route(){
     if(t)t.scrollIntoView();else scrollTo(0,0);
   }else if(kind==='s'){
     var s=S.filter(function(x){return x.id===arg})[0];
-    if(!s){show(homeHTML());markMenu();return}
+    if(!s){show(homeHTML(),'',true);markMenu();return}
     show(sectionHTML(s),s.title);markMenu(null,s.id);scrollTo(0,0);
-  }else{show(homeHTML());markMenu();scrollTo(0,0)}
+  }else if(kind==='graph'){show(graphHTML(),'Sơ đồ liên kết',true);markMenu();scrollTo(0,0)}
+  else{show(homeHTML(),'',true);markMenu();scrollTo(0,0)}
 }
+addEventListener('keydown',function(e){if(e.key==='/'&&!/input|textarea/i.test(document.activeElement.tagName)){e.preventDefault();q.focus()}});
 buildMenu();
 addEventListener('hashchange',route);
 route();
 })();
+
