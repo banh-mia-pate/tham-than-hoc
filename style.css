@@ -204,3 +204,9 @@ mark.hit{scroll-margin-top:120px}
 body.graph-page main{max-width:1200px;margin:0 auto;padding:20px 16px 60px}
 body.graph-page .gpanel{height:min(72vh,720px);min-height:360px}
 .seg a.on{background:var(--fg);border-color:var(--fg);color:var(--bg)}
+
+/* Nút điều khiển sơ đồ luôn nằm trên một hàng */
+.gtools{flex-wrap:nowrap!important;gap:4px;overflow-x:auto;scrollbar-width:none;left:10px;right:10px;justify-content:flex-end;max-width:none!important}
+.gtools::-webkit-scrollbar{display:none}
+.gtools button{flex:none;white-space:nowrap}
+@media(max-width:560px){.gtools button{min-width:34px;height:34px;padding:0 9px;font-size:13px}.gtools .tx{display:none}}
