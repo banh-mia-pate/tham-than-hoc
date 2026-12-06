@@ -2,9 +2,7 @@
 (function(){
 'use strict';
 var S=DSM.sections;
-var PAL=['#2e5aa8','#2a8f6a','#8a4fb3','#d18a12','#0e8aa6','#b8447a','#5b7f1f','#7a5a3a','#3d4fc4','#c2573a','#2f7f8f','#8c3f3f'];
-function secCol(i){return PAL[i%PAL.length]}
-window.DSM_SECCOL=secCol;
+var secCol=window.DSM_SECCOL;
 var C={bg:'#fff',edge:'#bfc0c0',edgeHi:'#bf4520',root:'#2d3142',sec:'#5a6580',item:'#2e5aa8',todo:'#bfc0c0',cur:'#bf4520',txt:'#2d3142'};
 
 /* ---------- dữ liệu đồ thị ---------- */
