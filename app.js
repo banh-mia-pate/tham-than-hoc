@@ -47,7 +47,7 @@ function homeHTML(){
   var body=homeTab==='cards'
     ? list.map(function(s){return '<a class="card" href="#/s/'+s.id+'"><b>'+esc(s.title)+'</b><small>'+esc(s.en)+'</small><span class="meta">'+pgLabel(s)+' · '+(s.items.length?s.items.length+' mục đã dịch':'chưa dịch')+'</span></a>'}).join('')
     : '<div class="contents">'+list.map(function(s){return '<section class="cgrp"><h2><a href="#/s/'+s.id+'">'+esc(s.title)+'</a></h2><div class="cmono">'+esc(s.en)+' · '+pgLabel(s)+'</div>'+(s.items.length?'<ul>'+s.items.map(function(it){return '<li><a href="#/d/'+it.id+'">'+esc(it.t)+'</a><span class="cpg">'+pgLabel(it)+'</span></li>'}).join('')+'</ul>':'<p class="cna">Chưa dịch</p>')+'</section>'}).join('')+'</div>';
-  return topHTML('home')+'<div class="grid">'+(body||'<p class="note">Không có mục nào.</p>')+'</div>';
+  return topHTML('home')+(homeTab==='cards'?'<div class="grid">'+(body||'<p class="note">Không có mục nào.</p>')+'</div>':(body||'<p class="note">Không có mục nào.</p>'));
 }
 function topHTML(mode){
   var done=items.length,isG=mode==='graph';

@@ -213,5 +213,16 @@ body.graph-page .gpanel{height:min(72vh,720px);min-height:360px}
 
 /* Thẻ, Sơ đồ, Mục lục: cùng bề rộng container */
 body.wide main,body.graph-page main{max-width:1200px;margin:0 auto;padding:20px 16px 60px}
-@media(min-width:900px){.contents{column-count:2;column-gap:36px}.cgrp{break-inside:avoid}}
-@media(min-width:1180px){.contents{column-count:3}}
+.contents{background:none;border:0;padding:0;display:grid;grid-template-columns:1fr;gap:12px;margin-top:6px}
+.cgrp{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px 18px 12px}
+.cgrp h2{font-size:18px}
+.cmono{margin:4px 0 8px}
+.cgrp ul{padding:0;margin:0;border-top:1px solid var(--line)}
+.cgrp li{padding:9px 0;border-bottom:1px solid #eee}
+.cgrp li:last-child{border-bottom:0}
+.cgrp li a{font-size:16px;text-decoration:none;line-height:1.4}
+.cgrp li a:hover{text-decoration:underline}
+.cna{margin:6px 0 4px}
+@media(min-width:760px){.contents{grid-template-columns:repeat(2,1fr);align-items:start}}
+@media(min-width:1100px){.contents{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:560px){.contents{padding:0}.cgrp{padding:14px 14px 8px}.cgrp ul{padding:0}.cmono{margin-left:0}.cna{margin-left:0}}
