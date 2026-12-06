@@ -1,7 +1,7 @@
 (function(){
 'use strict';
 var S=DSM.sections,$=function(i){return document.getElementById(i)};
-var view=$('view'),results=$('results'),menu=$('menu'),scrim=$('scrim'),q=$('q'),menuBtn=$('menuBtn');
+var view=$('view'),results=$('results'),q=$('q');
 var items=[],byId={};
 S.forEach(function(s,si){(s.items||[]).forEach(function(it,ii){it.sec=s;it.si=si;items.push(it);byId[it.id]=it;});});
 
@@ -41,16 +41,16 @@ function sectionHTML(s){
   if(!s.items.length)return h+'<p class="note">Mục này chưa được dịch.</p>';
   return h+s.items.map(function(it){return '<a class="card" href="#/d/'+it.id+'"><b>'+esc(it.t)+'</b><small>'+esc(it.en||'')+' · '+pgLabel(it)+'</small></a>'}).join('');
 }
-var homeTab='cards',homeFilter='all';
+var homeTab='toc',homeFilter='all';
 function homeHTML(){
   var done=items.length,list=S.filter(function(s){return homeFilter==='all'||s.items.length});
   var body=homeTab==='cards'
     ? list.map(function(s){return '<a class="card" href="#/s/'+s.id+'"><b>'+esc(s.title)+'</b><small>'+esc(s.en)+'</small><span class="meta">'+pgLabel(s)+' · '+(s.items.length?s.items.length+' mục đã dịch':'chưa dịch')+'</span></a>'}).join('')
-    : list.map(function(s){return '<div class="toc2"><a class="toc2h" href="#/s/'+s.id+'">'+esc(s.title)+'</a>'+(s.items.length?s.items.map(function(it){return '<a href="#/d/'+it.id+'">'+esc(it.t)+' <small>'+pgLabel(it)+'</small></a>'}).join(''):'<span class="note">Chưa dịch</span>')+'</div>'}).join('');
+    : '<div class="contents">'+list.map(function(s){return '<section class="cgrp"><h2><a href="#/s/'+s.id+'">'+esc(s.title)+'</a></h2><div class="cmono">'+esc(s.en)+' · '+pgLabel(s)+'</div>'+(s.items.length?'<ul>'+s.items.map(function(it){return '<li><a href="#/d/'+it.id+'">'+esc(it.t)+'</a><span class="cpg">'+pgLabel(it)+'</span></li>'}).join('')+'</ul>':'<p class="cna">Chưa dịch</p>')+'</section>'}).join('')+'</div>';
   return '<div class="hero"><p class="eyebrow">DSM-5-TR · Bản dịch tiếng Việt</p><h1>Sổ tay Chẩn đoán và Thống kê Rối loạn Tâm thần</h1>'+
-    '<p class="lead">Bản sửa đổi lần 5 (APA, 2022). Tra cứu theo từ khóa, số trang, hoặc xem các mục liên kết với nhau trên <a href="#/graph">sơ đồ</a>.</p>'+
+    '<p class="lead">Bản sửa đổi lần 5 (APA, 2022). Tra cứu theo từ khóa, hoặc xem các mục liên kết với nhau trên <a href="#/graph">sơ đồ</a>.</p>'+
     '<div class="stats"><span><b>'+done+'</b> mục đã dịch</span><span><b>'+S.length+'</b> phần</span></div></div>'+
-    '<div class="tools"><div class="seg" role="tablist"><button data-t="cards" class="'+(homeTab==='cards'?'on':'')+'">Thẻ</button><button data-t="toc" class="'+(homeTab==='toc'?'on':'')+'">Mục lục</button><a href="#/graph">Sơ đồ</a></div>'+
+    '<div class="tools"><div class="seg" role="tablist"><button data-t="cards" class="'+(homeTab==='cards'?'on':'')+'">Thẻ</button><a href="#/graph">Sơ đồ</a><button data-t="toc" class="'+(homeTab==='toc'?'on':'')+'">Mục lục</button></div>'+
     '<div class="chips"><button data-f="all" class="'+(homeFilter==='all'?'on':'')+'">Tất cả</button><button data-f="done" class="'+(homeFilter==='done'?'on':'')+'">Đã dịch</button></div></div>'+
     '<div class="grid">'+(body||'<p class="note">Không có mục nào.</p>')+'</div>';
 }
@@ -68,23 +68,7 @@ function graphHTML(){
   '<p class="note">Rê để xem liên kết · kéo nút để kéo · kéo nền để di chuyển · cuộn hoặc chụm để phóng to · chạm nút để mở.</p>';
 }
 
-/* ---------- menu ---------- */
-function buildMenu(){
-  menu.innerHTML='<h2>Mục lục</h2>'+S.map(function(s){
-    return '<details data-s="'+s.id+'"><summary><span>'+esc(s.title)+'</span><small>'+s.items.length+'</small></summary>'+
-      '<a href="#/s/'+s.id+'"><span>Tất cả</span><small>'+pgLabel(s)+'</small></a>'+
-      s.items.map(function(it){return '<a data-i="'+it.id+'" href="#/d/'+it.id+'"><span>'+esc(it.t)+'</span><small>'+pgLabel(it)+'</small></a>'}).join('')+'</details>';
-  }).join('');
-}
-function setMenu(o){menu.classList.toggle('open',o);scrim.hidden=!o;menuBtn.setAttribute('aria-expanded',o);menu.setAttribute('aria-hidden',!o)}
-menuBtn.onclick=function(){setMenu(!menu.classList.contains('open'))};
-scrim.onclick=function(){setMenu(false)};
-menu.addEventListener('click',function(e){if(e.target.closest('a')&&innerWidth<900)setMenu(false)});
-function markMenu(id,sid){
-  [].forEach.call(menu.querySelectorAll('a.on'),function(a){a.classList.remove('on')});
-  var a=id&&menu.querySelector('a[data-i="'+id+'"]');if(a){a.classList.add('on');a.parentNode.open=true}
-  else if(sid){var d=menu.querySelector('details[data-s="'+sid+'"]');if(d)d.open=true}
-}
+function markMenu(){}
 
 /* ---------- search ---------- */
 function findPage(n){
@@ -108,26 +92,15 @@ function search(raw){
   results.innerHTML='<h1>Kết quả cho “'+esc(t)+'”</h1><p class="note">'+hits.length+' mục</p>'+hits.slice(0,80).map(function(it){
     return '<a class="card" href="#/d/'+it.id+'"><b>'+esc(it.t)+'</b><small>'+esc(it.sec.title)+' · '+pgLabel(it)+'</small><small style="display:block">'+snippet(it,k)+'</small></a>'}).join('');
 }
-function pageResult(raw){
-  var n=parseInt(raw,10);
-  results.hidden=!n;view.hidden=!!n;
-  if(!n)return;
-  var it=findPage(n);
-  results.innerHTML='<h1>Trang '+n+'</h1>'+(it?'<a class="card" href="#/p/'+n+'"><b>'+esc(it.t)+'</b><small>'+esc(it.sec.title)+' · '+pgLabel(it)+'</small></a>':'<p class="note">Trang này chưa được dịch hoặc không thuộc phần nội dung chính.</p>');
-}
-var pgIn=$('pg'),tm;
-q.addEventListener('input',function(){pgIn.value='';clearTimeout(tm);tm=setTimeout(function(){search(q.value)},150)});
-pgIn.addEventListener('input',function(){q.value='';pageResult(pgIn.value)});
-pgIn.addEventListener('keydown',function(e){
-  if(e.key==='Enter'){var n=parseInt(pgIn.value,10);if(n&&findPage(n)){location.hash='#/p/'+n;pgIn.blur()}}
-});
+var tm;
+q.addEventListener('input',function(){clearTimeout(tm);tm=setTimeout(function(){search(q.value)},150)});
 
 /* ---------- router ---------- */
 function show(html,title){view.innerHTML=html;if(window.DSMGraph)setTimeout(DSMGraph.render,0);document.title=(title?title+' · ':'')+'DSM-5-TR tiếng Việt'}
 function route(){
   var h=location.hash.replace(/^#\/?/,''),p=h.split('/'),kind=p[0],arg=decodeURIComponent(p.slice(1).join('/')),it;
-  document.body.classList.toggle('graph-page',kind==='graph');if(kind==='graph')setMenu(false);
-  q.value='';pgIn.value='';results.hidden=true;view.hidden=false;
+  document.body.classList.toggle('graph-page',kind==='graph');
+  q.value='';results.hidden=true;view.hidden=false;
   var anchor=null;
   if(kind==='d'||kind==='p'||kind==='a'){
     if(kind==='p'){var n=+arg;it=findPage(n);anchor='pg-'+n}
@@ -145,7 +118,6 @@ function route(){
   else{show(homeHTML(),'');markMenu();scrollTo(0,0)}
 }
 addEventListener('keydown',function(e){if(e.key==='/'&&!/input|textarea/i.test(document.activeElement.tagName)){e.preventDefault();q.focus()}});
-buildMenu();
 addEventListener('hashchange',route);
 route();
 })();
