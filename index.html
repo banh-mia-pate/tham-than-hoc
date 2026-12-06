@@ -16,7 +16,16 @@
   <div class="search">
     <input id="q" type="search" placeholder="Tìm từ khóa…" autocomplete="off" enterkeyhint="search" aria-label="Tìm theo từ khóa">
   </div>
+  <button id="gBtn" class="icon" aria-label="Mở sơ đồ liên kết" title="Sơ đồ liên kết">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="6" cy="7" r="2.4"/><circle cx="18" cy="6" r="2.4"/><circle cx="12" cy="18" r="2.4"/><path d="M8 8l8-1M7.5 9l3.5 7M16.8 8l-3.8 8"/></svg>
+  </button>
 </header>
+
+<div id="gmodal" hidden>
+  <div class="ghead"><b>Sơ đồ liên kết</b><span class="gspacer"></span><button id="gReset" class="gb">Căn lại</button><button id="gClose" class="gb" aria-label="Đóng">✕</button></div>
+  <canvas id="gCanvas"></canvas>
+  <p class="ghint">Kéo để di chuyển · cuộn / chụm để phóng to · chạm nút để mở</p>
+</div>
 
 <div id="scrim" hidden></div>
 <nav id="menu" aria-label="Mục lục" aria-hidden="true"></nav>
@@ -28,5 +37,6 @@
 
 <script src="index.js"></script>
 <script src="app.js"></script>
+<script src="graph.js"></script>
 </body>
 </html>

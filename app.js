@@ -24,11 +24,16 @@ function blocks(bs){
     return '';
   }).join('');
 }
+function toc(it){
+  var hs=it.b.filter(function(b){return b[0]==='h'&&b[2]});
+  if(hs.length<3)return '';
+  return '<nav class="toc" aria-label="Mục trong bài">'+hs.map(function(b){return '<a href="#/d/'+it.id+'#'+b[2]+'">'+esc(b[1])+'</a>'}).join('')+'</nav>';
+}
 function itemHTML(it){
   var i=it.sec.items.indexOf(it),pv=it.sec.items[i-1],nx=it.sec.items[i+1];
   return '<p class="note"><a href="#/s/'+it.sec.id+'">'+esc(it.sec.title)+'</a> · '+pgLabel(it)+'</p>'+
     '<h1>'+esc(it.t)+(it.en?'<span class="en">'+esc(it.en)+'</span>':'')+'</h1>'+
-    blocks(it.b)+
+    toc(it)+blocks(it.b)+
     '<div class="nav2">'+(pv?'<a href="#/d/'+pv.id+'">← '+esc(pv.t)+'</a>':'<span></span>')+(nx?'<a href="#/d/'+nx.id+'">'+esc(nx.t)+' →</a>':'<span></span>')+'</div>';
 }
 function sectionHTML(s){
@@ -98,7 +103,7 @@ pgIn.addEventListener('keydown',function(e){
 });
 
 /* ---------- router ---------- */
-function show(html,title){view.innerHTML=html;document.title=(title?title+' · ':'')+'DSM-5-TR tiếng Việt'}
+function show(html,title){view.innerHTML=html+'<section class="mini" id="miniGraph"><h2>Sơ đồ liên kết</h2><canvas aria-label="Sơ đồ liên kết"></canvas><p class="note">Chạm vào một nút để mở mục đó.</p></section>';if(window.DSMGraph)setTimeout(DSMGraph.renderMini,0);document.title=(title?title+' · ':'')+'DSM-5-TR tiếng Việt'}
 function route(){
   var h=location.hash.replace(/^#\/?/,''),p=h.split('/'),kind=p[0],arg=decodeURIComponent(p.slice(1).join('/')),it;
   q.value='';pgIn.value='';results.hidden=true;view.hidden=false;
