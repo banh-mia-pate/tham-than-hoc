@@ -2,17 +2,20 @@
 (function(){
 'use strict';
 var S=DSM.sections;
+var PAL=['#2e5aa8','#2a8f6a','#8a4fb3','#d18a12','#0e8aa6','#b8447a','#5b7f1f','#7a5a3a','#3d4fc4','#c2573a','#2f7f8f','#8c3f3f'];
+function secCol(i){return PAL[i%PAL.length]}
+window.DSM_SECCOL=secCol;
 var C={bg:'#fff',edge:'#bfc0c0',edgeHi:'#bf4520',root:'#2d3142',sec:'#5a6580',item:'#2e5aa8',todo:'#bfc0c0',cur:'#bf4520',txt:'#2d3142'};
 
 /* ---------- dữ liệu đồ thị ---------- */
 function plain(bs,o){bs.forEach(function(b){if(b[0]==='tbl')b[2].forEach(function(r){o.push(r.join(' '))});else if(b[0]==='c')plain(b[1],o);else if(b[0]==='ul'||b[0]==='ol')o.push(b[1].join(' '));else if(typeof b[1]==='string'&&b[0]!=='pg')o.push(b[1])});return o}
 function build(){
   var nodes=[{id:'root',label:'Tâm Thần Học',type:'root',href:'#/'}],edges=[],map={root:nodes[0]},its=[];
-  S.forEach(function(s){
-    var n={id:'s:'+s.id,label:s.title,type:'sec',href:'#/s/'+s.id,todo:!s.items.length};
+  S.forEach(function(s,si){
+    var n={id:'s:'+s.id,label:s.title,type:'sec',href:'#/s/'+s.id,todo:!s.items.length,col:secCol(si)};
     nodes.push(n);map[n.id]=n;edges.push(['root',n.id]);
     s.items.forEach(function(it){
-      var m={id:'d:'+it.id,label:it.t,type:'item',href:'#/d/'+it.id};
+      var m={id:'d:'+it.id,label:it.t,type:'item',href:'#/d/'+it.id,col:secCol(si)};
       nodes.push(m);map[m.id]=m;edges.push([n.id,m.id]);
       its.push({n:m,f:plain(it.b,[]).join(' ').toLowerCase()});
     });
@@ -74,7 +77,7 @@ function mount(canvas,G,o){
     nodes.forEach(function(n){
       var dim=focus&&n!==focus&&!(adj[focus.id]&&adj[focus.id][n.id]);
       ctx.globalAlpha=dim?.3:1;
-      ctx.fillStyle=n.id===cur?C.cur:n.todo?C.todo:C[n.type];
+      ctx.fillStyle=n.id===cur?C.cur:n.todo?C.todo:(n.col||C[n.type]);
       ctx.beginPath();ctx.arc(n.x,n.y,n.r+(n===focus?1.5:0),0,6.283);ctx.fill();
       if(n.id===cur){ctx.strokeStyle=C.cur;ctx.globalAlpha=.35;ctx.lineWidth=4/T.k;ctx.beginPath();ctx.arc(n.x,n.y,n.r+4,0,6.283);ctx.stroke();ctx.globalAlpha=dim?.3:1}
     });

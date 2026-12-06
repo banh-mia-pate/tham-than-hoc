@@ -67,7 +67,7 @@ function graphHTML(){
   return topHTML('graph')+
   '<div id="gPanel" class="gpanel"><div class="gtools"><button id="gIn" aria-label="Phóng to">+</button><button id="gOut" aria-label="Thu nhỏ">−</button><button id="gShake">Lắc</button><button id="gFit">Vừa khung</button><button id="gFull" aria-label="Toàn màn hình">⤢<span class="tx"> Toàn màn hình</span></button></div>'+
   '<canvas id="gCanvas" aria-label="Sơ đồ liên kết"></canvas>'+
-  '<div class="legend"><span><i style="background:#2d3142"></i>Gốc</span><span><i style="background:#5a6580"></i>Phần</span><span><i style="background:#2e5aa8"></i>Mục đã dịch</span><span><i style="background:#bfc0c0"></i>Phần chưa dịch</span></div></div>'+
+  '<div class="legend"><span><i style="background:#2d3142"></i>Gốc</span>'+S.filter(function(x){return x.items.length}).map(function(x){return '<span><i style="background:'+DSM_SECCOL(S.indexOf(x))+'"></i>'+esc(x.title)+'</span>'}).join('')+'<span><i style="background:#bfc0c0"></i>Phần chưa dịch</span></div></div>'+
   '<p class="note" style="margin-top:10px">Mỗi nút là một phần hoặc một mục đã dịch; đường nối thể hiện thuộc phần nào hoặc được nhắc đến trong mục khác. Rê để xem liên kết · kéo nút để kéo · kéo nền để di chuyển · cuộn hoặc chụm để phóng to · chạm nút để mở.</p>';
 }
 
