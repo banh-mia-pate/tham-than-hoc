@@ -213,3 +213,5 @@ body.graph-page .gpanel{height:min(72vh,720px);min-height:360px}
 
 /* Thẻ, Sơ đồ, Mục lục: cùng bề rộng container */
 body.wide main,body.graph-page main{max-width:1200px;margin:0 auto;padding:20px 16px 60px}
+@media(min-width:900px){.contents{column-count:2;column-gap:36px}.cgrp{break-inside:avoid}}
+@media(min-width:1180px){.contents{column-count:3}}
