@@ -39,7 +39,7 @@ function sectionHTML(s){
 function homeHTML(){
   var done=items.length;
   return '<h1>DSM-5-TR<span class="en">Sổ tay Chẩn đoán và Thống kê Rối loạn Tâm thần, bản sửa đổi lần 5 (APA, 2022) — bản dịch tiếng Việt</span></h1>'+
-    '<p class="note">Đã dịch '+done+' mục. Mở menu ☰ để chọn phần, hoặc tìm theo từ khóa / số trang (ví dụ <code>45</code>, <code>tr.120</code>).</p>'+
+    '<p class="note">Đã dịch '+done+' mục. Mở menu ☰ để chọn phần, tìm theo từ khóa ở ô bên trái hoặc nhập số trang ở ô “Trang”.</p>'+
     S.map(function(s){return '<a class="card" href="#/s/'+s.id+'"><b>'+esc(s.title)+'</b><small>'+esc(s.en)+' · '+pgLabel(s)+' · '+s.items.length+' mục đã dịch</small></a>'}).join('');
 }
 
@@ -78,29 +78,30 @@ function search(raw){
   var t=raw.trim();
   results.hidden=!t;view.hidden=!!t;
   if(!t)return;
-  var m=t.match(/^(?:tr(?:ang)?|p(?:age)?)?\.?\s*(\d{1,4})$/i);
-  if(m){
-    var n=+m[1],it=findPage(n);
-    results.innerHTML='<h1>Trang '+n+'</h1>'+(it?'<a class="card" href="#/p/'+n+'"><b>'+esc(it.t)+'</b><small>'+esc(it.sec.title)+' · '+pgLabel(it)+'</small></a>':'<p class="note">Trang này chưa được dịch hoặc không thuộc phần nội dung chính.</p>');
-    return;
-  }
   var k=fold(t),hits=items.filter(function(it){return it._f.indexOf(k)>=0});
   hits.sort(function(a,b){return (fold(b.t).indexOf(k)>=0)-(fold(a.t).indexOf(k)>=0)});
   results.innerHTML='<h1>Kết quả cho “'+esc(t)+'”</h1><p class="note">'+hits.length+' mục</p>'+hits.slice(0,80).map(function(it){
-    return '<a class="card" href="#/d/'+it.id+'" data-k="'+esc(k)+'"><b>'+esc(it.t)+'</b><small>'+esc(it.sec.title)+' · '+pgLabel(it)+'</small><small style="display:block">'+snippet(it,k)+'</small></a>'}).join('');
+    return '<a class="card" href="#/d/'+it.id+'"><b>'+esc(it.t)+'</b><small>'+esc(it.sec.title)+' · '+pgLabel(it)+'</small><small style="display:block">'+snippet(it,k)+'</small></a>'}).join('');
 }
-var tm;q.addEventListener('input',function(){clearTimeout(tm);tm=setTimeout(function(){search(q.value)},150)});
-q.addEventListener('keydown',function(e){
-  if(e.key!=='Enter')return;
-  var m=q.value.trim().match(/^(?:tr(?:ang)?|p(?:age)?)?\.?\s*(\d{1,4})$/i);
-  if(m){location.hash='#/p/'+m[1];q.blur()}
+function pageResult(raw){
+  var n=parseInt(raw,10);
+  results.hidden=!n;view.hidden=!!n;
+  if(!n)return;
+  var it=findPage(n);
+  results.innerHTML='<h1>Trang '+n+'</h1>'+(it?'<a class="card" href="#/p/'+n+'"><b>'+esc(it.t)+'</b><small>'+esc(it.sec.title)+' · '+pgLabel(it)+'</small></a>':'<p class="note">Trang này chưa được dịch hoặc không thuộc phần nội dung chính.</p>');
+}
+var pgIn=$('pg'),tm;
+q.addEventListener('input',function(){pgIn.value='';clearTimeout(tm);tm=setTimeout(function(){search(q.value)},150)});
+pgIn.addEventListener('input',function(){q.value='';pageResult(pgIn.value)});
+pgIn.addEventListener('keydown',function(e){
+  if(e.key==='Enter'){var n=parseInt(pgIn.value,10);if(n&&findPage(n)){location.hash='#/p/'+n;pgIn.blur()}}
 });
 
 /* ---------- router ---------- */
 function show(html,title){view.innerHTML=html;document.title=(title?title+' · ':'')+'DSM-5-TR tiếng Việt'}
 function route(){
   var h=location.hash.replace(/^#\/?/,''),p=h.split('/'),kind=p[0],arg=decodeURIComponent(p.slice(1).join('/')),it;
-  q.value='';results.hidden=true;view.hidden=false;
+  q.value='';pgIn.value='';results.hidden=true;view.hidden=false;
   var anchor=null;
   if(kind==='d'||kind==='p'||kind==='a'){
     if(kind==='p'){var n=+arg;it=findPage(n);anchor='pg-'+n}
