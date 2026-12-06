@@ -197,3 +197,5 @@ mark.hit.cur.flash{animation:pulse 1.2s ease-out}
 .hbar button:active{background:#ffffff40}
 [id]{scroll-margin-top:76px}
 mark.hit{scroll-margin-top:120px}
+
+.navbtn.ghost.on,.navbtn.ghost.on:hover{background:var(--fg);border-color:var(--fg);color:#fff}
