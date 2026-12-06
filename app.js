@@ -19,6 +19,7 @@ function blocks(bs){
     if(k==='p')return '<p>'+inline(b[1])+'</p>';
     if(k==='ul'||k==='ol')return '<'+k+'>'+b[1].map(function(x){return '<li>'+inline(x)+'</li>'}).join('')+'</'+k+'>';
     if(k==='c')return '<div class="crit">'+blocks(b[1])+'</div>';
+    if(k==='tbl')return '<div class="tw"><table><thead><tr>'+b[1].map(function(x){return '<th>'+inline(x)+'</th>'}).join('')+'</tr></thead><tbody>'+b[2].map(function(r){return '<tr>'+r.map(function(x,i){return (i?'<td>':'<th scope="row">')+inline(x)+(i?'</td>':'</th>')}).join('')+'</tr>'}).join('')+'</tbody></table></div>';
     if(k==='pg')return '<span class="pgmark" id="pg-'+b[1]+'">— trang '+b[1]+' —</span>';
     return '';
   }).join('');
@@ -65,7 +66,7 @@ function findPage(n){
   for(var i=0;i<items.length;i++)if(n>=items[i].p[0]&&n<=items[i].p[1])return items[i];
   return null;
 }
-function plain(bs,o){bs.forEach(function(b){if(b[0]==='c')plain(b[1],o);else if(b[0]==='ul'||b[0]==='ol')o.push(b[1].join(' '));else if(typeof b[1]==='string'&&b[0]!=='pg')o.push(b[1])});return o}
+function plain(bs,o){bs.forEach(function(b){if(b[0]==='tbl')b[2].forEach(function(r){o.push(r.join(' '))});else if(b[0]==='c')plain(b[1],o);else if(b[0]==='ul'||b[0]==='ol')o.push(b[1].join(' '));else if(typeof b[1]==='string'&&b[0]!=='pg')o.push(b[1])});return o}
 items.forEach(function(it){it._f=fold([it.t,it.en||'',plain(it.b,[]).join(' ')].join(' '))});
 function snippet(it,k){
   var txt=plain(it.b,[]).join(' '),f=fold(txt),i=f.indexOf(k);
