@@ -126,6 +126,7 @@ pgIn.addEventListener('keydown',function(e){
 function show(html,title){view.innerHTML=html;if(window.DSMGraph)setTimeout(DSMGraph.render,0);document.title=(title?title+' · ':'')+'DSM-5-TR tiếng Việt'}
 function route(){
   var h=location.hash.replace(/^#\/?/,''),p=h.split('/'),kind=p[0],arg=decodeURIComponent(p.slice(1).join('/')),it;
+  document.body.classList.toggle('graph-page',kind==='graph');if(kind==='graph')setMenu(false);
   q.value='';pgIn.value='';results.hidden=true;view.hidden=false;
   var anchor=null;
   if(kind==='d'||kind==='p'||kind==='a'){
